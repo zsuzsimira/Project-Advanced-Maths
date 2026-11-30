@@ -22,7 +22,7 @@ Which lifestyle factors —caffeine and alcohol intake, exercise frequency, nigh
 - **Daily Habits Disrupt Deep Sleep, Not REM Sleep:** Lifestyle variables explain **22.99%** of variance in Deep sleep % ($R^2 = 0.2299$)—with alcohol (`-5.25`) and awakenings (`-3.73`) lowering median deep sleep from **60.0%** down to **55.0%** and **56.0%**—while REM sleep % remains nearly constant around **22–23%** ($R^2 = 0.0180$).
 
 ## Website
-- **Live URL:** [To be added once GitHub Pages is enabled]
+- **Live URL:** https://zsuzsimira.github.io/Project-Advanced-Maths/
 
 ## Repository Structure
 - `README.md` — Project overview, methodology, main findings, and repository guide
