@@ -1,16 +1,19 @@
 # Project Advanced Math: Sleep Efficiency & Lifestyle Trade-Offs
 
 ## Research Question
-Which lifestyle factors —caffeine and alcohol intake, smoking, exercise frequency, bedtime timing, nighttime awakenings- or deep-sleep proportion best explain variance in overall sleep efficiency, and how do daily habits affect Deep sleep versus REM sleep?
+Which lifestyle factors and sleep stages—caffeine and alcohol intake, smoking, exercise frequency, bedtime timing, nighttime awakenings, or deep-sleep proportion—best explain variance in overall sleep efficiency, and how do daily habits affect Deep sleep versus REM sleep?
 
-## Data Source
+## Data Source & Reproducibility
 - **Dataset:** Sleep Efficiency Dataset (`Sleep_Efficiency.csv`) via Kaggle: https://www.kaggle.com/datasets/equilibriumm/sleep-efficiency
-- **Data Cleaning & Normality Check:** Out of 452 original observations, 64 rows with missing entries were removed, leaving **n = 388 complete records** across 10 core variables (with all 452 records evaluated in the supplementary smoking and bedtime checks). A Shapiro-Wilk test confirmed that `Sleep efficiency` is skewed rather than normally distributed ($W = 0.9178, p = 1.00 \times 10^{-13}$), motivating rank-based non-parametric tests alongside regression.
+- **Reproducibility:** The raw CSV file (`Sleep_Efficiency.csv`) is included directly in the root of this repository alongside the complete Google Colab / Jupyter notebook (`sleep_efficiency_analysis.ipynb`). Running the notebook cells top-to-bottom reproduces all statistical outputs and exports all three vector `.pdf` figures.
 
-## Analyses Performed (Python in Google Colab)
-1. **Multivariable OLS & Ridge Regression:** Standardized all variables (mean = 0, SD = 1) to compare effect sizes on `Sleep efficiency`. Because `Deep sleep % + Light sleep % + REM sleep % = 100%` creates exact linear dependence (singular $X^T X$ matrix), we compared a lifestyle-only Ordinary Least Squares (OLS) model against an $L_2$-regularized Ridge Regression model (cross-validated penalty $\alpha = 11.51$).
-2. **Non-Parametric Hypothesis Testing:** Used Kruskal-Wallis H-tests (for 3+ groups: weekly exercise and nighttime awakenings), Mann-Whitney U tests (for 2 groups: alcohol intake and smoking status), and Spearman rank correlation (for continuous age and midnight-shifted bedtime hour) to test for statistically significant shifts in median sleep efficiency.
-3. **Sleep-Stage Breakdown (Deep Sleep % vs. REM Sleep %):** Ran separate standardized OLS regressions and non-parametric group tests on `Deep sleep percentage` and `REM sleep percentage` to identify which sleep stage is disrupted by daily habits.
+## Step-by-Step Code Walkthrough (`sleep_efficiency_analysis.ipynb`)
+1. **Step 1 — Data Loading, Cleaning & Normality Check:** Loads `Sleep_Efficiency.csv` using `pandas` and removes 64 rows with missing entries, leaving **n = 388 complete records** across 10 core variables. Runs a Shapiro-Wilk test (`scipy.stats.shapiro`) on `Sleep efficiency`, confirming a skewed distribution ($W = 0.9178, p = 1.00 \times 10^{-13}$) that motivates median-based non-parametric tests.
+2. **Step 2 — Standardization & OLS vs. Ridge Regression:** Scales all predictors to mean 0 and standard deviation 1 (`StandardScaler`) so regression coefficients are directly comparable. Because `Deep sleep % + Light sleep % + REM sleep % = 100%` creates exact linear dependence (a singular $X^T X$ matrix), the script fits both a lifestyle-only Ordinary Least Squares (`LinearRegression`) model and an $L_2$-regularized cross-validated Ridge Regression (`RidgeCV`, $\alpha = 11.51$) model across all 9 predictors.
+3. **Step 3 — Non-Parametric Hypothesis Tests:** Partitions participants into habit groups for weekly exercise (`0`, `1–2`, `3+` days/wk), nighttime awakenings (`0`, `1–2`, `3+` times), and alcohol consumption (`No Alcohol` vs. `Any Alcohol`), then computes Kruskal-Wallis H-tests (`stats.kruskal`), Mann-Whitney U tests (`stats.mannwhitneyu`), and Spearman rank correlation (`stats.spearmanr`) for age.
+4. **Step 4 — Sleep-Stage Regression & Group Breakdown:** Fits separate standardized OLS regressions and non-parametric median tests predicting `Deep sleep percentage` and `REM sleep percentage` from daily lifestyle variables to determine which sleep stage is disrupted by habits.
+5. **Step 5 — Vector PDF Figure Generation:** Uses `matplotlib` to format and export three annotated vector PDF figures (`figure1_ridge_coefficients.pdf`, `figure2_group_comparisons.pdf`, and `figure3_sleep_stages_lifestyle.pdf`).
+6. **Step 6 — Supplementary Smoking & Bedtime Analysis:** Evaluates all $n = 452$ records with valid smoking and bedtime entries using a Mann-Whitney U test (`Smoking status`: `"Yes"` vs. `"No"`) and shifts post-midnight bedtimes (`00:00–06:00` $\rightarrow$ `24:00–30:00`) to compute Spearman rank correlations with sleep efficiency and sleep stages.
 
 ## Main Findings
 - **Sleep Stages & Lifestyle Combined Explain 78.06% of Sleep Efficiency:** Lifestyle habits alone explain **44.55%** of variance ($R^2 = 0.4455$), while adding sleep-stage percentages via Ridge regression increases explained variance to **78.06%** ($R^2 = 0.7806$). Higher **Deep sleep %** (`+0.0432`) and **Exercise** (`+0.0097`) boost efficiency, whereas **Light sleep %** (`-0.0466`), **Nighttime awakenings** (`-0.0404`), and **Alcohol** (`-0.0104`) reduce it.
@@ -27,9 +30,9 @@ Which lifestyle factors —caffeine and alcohol intake, smoking, exercise freque
 - **Live URL:** https://zsuzsimira.github.io/Project-Advanced-Maths/
 
 ## Repository Structure
-- `README.md` — Project overview, methodology, main findings, and repository guide
+- `README.md` — Project overview, step-by-step code walkthrough, main findings, and repository guide
 - `Sleep_Efficiency.csv` — Raw dataset downloaded from Kaggle
-- `sleep_efficiency_analysis.ipynb` — Google Colab notebook containing all statistical analyses and plotting code
+- `sleep_efficiency_analysis.ipynb` — Google Colab / Python notebook containing all statistical analyses and plotting code
 - `figure1_ridge_coefficients.pdf` — Standardized Ridge regression coefficients predicting sleep efficiency
 - `figure2_group_comparisons.pdf` — Boxplot comparisons of sleep efficiency across exercise, awakenings, and alcohol groups
 - `figure3_sleep_stages_lifestyle.pdf` — Grouped bar chart comparing lifestyle effects on Deep sleep % vs. REM sleep %
