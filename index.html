@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Advanced Math — Sleep Efficiency & Lifestyle Trade-Offs</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: radial-gradient(circle at top right, #1e3a8a, #0f172a 70%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.6rem; letter-spacing: -0.02em; }
+    header p { max-width: 740px; margin: 0 auto; color: #cbd5e1; font-size: 1.05rem; }
+    .container { max-width: 980px; margin: 2.25rem auto; padding: 0 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.85rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h3 { color: var(--primary); font-size: 1.08rem; margin: 1.25rem 0 0.45rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      padding: 1.1rem;
+      border-radius: 8px;
+    }
+    .kpi.warn { border-top-color: var(--danger); }
+    .kpi .num { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .kpi .label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.85rem;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+    .pill-sig {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .pill-ns {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin-top: 1.2rem;
+      color: #1e3a8a;
+    }
+    .fig-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 1.25rem;
+      background: #f8fafc;
+    }
+    .fig-header {
+      padding: 0.95rem 1.25rem;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .fig-header p { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #1d4ed8; }
+    iframe.pdf-embed {
+      width: 100%;
+      height: 430px;
+      border: none;
+      display: block;
+      background: #e2e8f0;
+    }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem 1rem 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Project Advanced Math &bull; Data Investigation</div>
+  <h1>Sleep Efficiency &amp; Lifestyle Trade-Offs</h1>
+  <p>Quantifying how daily habits and sleep-stage architecture drive restorative sleep using Ridge regression and non-parametric rank tests.</p>
+</header>
+
+<div class="container">
+
+  <section class="card">
+    <h2>1. Research Question &amp; Dataset</h2>
+    <p><strong>Research Question:</strong> Which lifestyle factors and sleep stages&mdash;caffeine and alcohol intake, smoking, exercise frequency, bedtime timing, nighttime awakenings, or deep-sleep proportion&mdash;best explain variance in sleep efficiency, and how do daily habits affect Deep sleep versus REM sleep?</p>
+    <p style="margin-top: 0.75rem;"><strong>Data Preparation:</strong> Using the <a href="https://www.kaggle.com/datasets/equilibriumm/sleep-efficiency" target="_blank" rel="noopener">Sleep Efficiency Dataset</a> from Kaggle (452 original records), removing 64 incomplete rows yielded <strong>n = 388 complete observations</strong> across 10 core variables. A Shapiro-Wilk normality test confirmed that <code>Sleep efficiency</code> is strongly skewed (<em>W</em> = 0.9178, <em>p</em> = 1.00 &times; 10<sup>&minus;13</sup>), motivating median-based non-parametric tests alongside regression.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num">78.06%</div>
+        <div class="label">Variance explained by full Ridge regression model (R&sup2;)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">44.55%</div>
+        <div class="label">Variance explained by daily lifestyle habits alone (OLS R&sup2;)</div>
+      </div>
+      <div class="kpi warn">
+        <div class="num">92% &rarr; 72%</div>
+        <div class="label">Median efficiency drop from 0 to 3+ nighttime awakenings</div>
+      </div>
+      <div class="kpi warn">
+        <div class="num">86% &rarr; 72%</div>
+        <div class="label">Median efficiency drop from no alcohol to any alcohol</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Python Mathematical Methodology</h2>
+    <ul>
+      <li><strong>Analysis 1 &mdash; Standardized OLS &amp; Ridge Regression:</strong> All variables were standardized (mean = 0, SD = 1) to compare effect sizes on a common scale. Because <code>Deep sleep % + Light sleep % + REM sleep % = 100%</code> creates exact linear dependence (a singular <em>X<sup>T</sup>X</em> matrix), we paired a lifestyle-only Ordinary Least Squares (OLS) model with an <em>L</em><sub>2</sub>-regularized Ridge Regression model (cross-validated penalty &alpha; = 11.51).</li>
+      <li><strong>Analysis 2 &mdash; Non-Parametric Hypothesis Testing:</strong> Because sleep efficiency is skewed, we applied Kruskal-Wallis H-tests (3+ groups: exercise frequency and nighttime awakenings), Mann-Whitney U tests (binary groups: alcohol intake and smoking status), and Spearman rank correlation (continuous age and midnight-shifted bedtime hour).</li>
+      <li><strong>Analysis 3 &mdash; Sleep-Stage Breakdown (Deep vs. REM):</strong> Separate standardized OLS regressions and median comparisons were run on <code>Deep sleep percentage</code> and <code>REM sleep percentage</code> to identify which sleep stage is disrupted by daily habits.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. Key Statistical Findings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Factor Tested</th>
+          <th>Method</th>
+          <th>Group Medians / Correlation</th>
+          <th>p-value</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nighttime Awakenings</strong></td>
+          <td>Kruskal-Wallis H</td>
+          <td>0 times: <strong>92.0%</strong> | 1&ndash;2: <strong>83.0%</strong> | 3+: <strong>72.0%</strong></td>
+          <td>7.93 &times; 10<sup>&minus;33</sup></td>
+          <td><span class="pill-sig">Significant</span></td>
+        </tr>
+        <tr>
+          <td><strong>Alcohol Consumption</strong></td>
+          <td>Mann-Whitney U</td>
+          <td>No Alcohol: <strong>86.0%</strong> vs. Any Alcohol: <strong>72.0%</strong></td>
+          <td>1.30 &times; 10<sup>&minus;11</sup></td>
+          <td><span class="pill-sig">Significant</span></td>
+        </tr>
+        <tr>
+          <td><strong>Smoking Status</strong></td>
+          <td>Mann-Whitney U</td>
+          <td>Non-Smokers: <strong>84.0%</strong> vs. Smokers: <strong>78.0%</strong></td>
+          <td>5.95 &times; 10<sup>&minus;7</sup></td>
+          <td><span class="pill-sig">Significant</span></td>
+        </tr>
+        <tr>
+          <td><strong>Exercise Frequency</strong></td>
+          <td>Kruskal-Wallis H</td>
+          <td>0 days/wk: <strong>74.0%</strong> | 1&ndash;2: <strong>82.0%</strong> | 3+: <strong>87.0%</strong></td>
+          <td>4.18 &times; 10<sup>&minus;6</sup></td>
+          <td><span class="pill-sig">Significant</span></td>
+        </tr>
+        <tr>
+          <td><strong>Later Bedtime Hour</strong></td>
+          <td>Spearman Rank (&rho;)</td>
+          <td>&rho; = &minus;0.1572 (modest negative correlation)</td>
+          <td>7.99 &times; 10<sup>&minus;4</sup></td>
+          <td><span class="pill-sig">Significant</span></td>
+        </tr>
+        <tr>
+          <td><strong>Age</strong></td>
+          <td>Spearman Rank (&rho;)</td>
+          <td>&rho; = +0.0981</td>
+          <td>0.0536</td>
+          <td><span class="pill-ns">Not Sig.</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Core Takeaway &mdash; Why Habits Matter:</strong> Daily habits explain <strong>22.99%</strong> of variance in <code>Deep sleep percentage</code> (<em>R</em><sup>2</sup> = 0.2299), with alcohol (&beta; = &minus;5.25), awakenings (&beta; = &minus;3.73), and smoking (57.0% vs. 59.0% median, <em>p</em> = 2.13 &times; 10<sup>&minus;3</sup>) directly cutting into deep restorative sleep. Meanwhile, <code>REM sleep percentage</code> stays locked around 22&ndash;23% across all groups (<em>R</em><sup>2</sup> = 0.0180).
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Visualisations (Exported Vector PDFs)</h2>
+    <p>All three figures below were generated in Python and exported directly as vector PDFs:</p>
+
+    <div class="fig-card">
+      <div class="fig-header">
+        <div>
+          <strong>Figure 1: Standardized Ridge Regression Coefficients</strong>
+          <p>Deep sleep % (+0.043) and Awakenings (&minus;0.040) emerge as the strongest drivers of sleep efficiency.</p>
+        </div>
+        <a class="btn" href="figure1_ridge_coefficients.pdf" target="_blank">Open Fullscreen PDF</a>
+      </div>
+      <iframe class="pdf-embed" src="figure1_ridge_coefficients.pdf#toolbar=0" title="Figure 1 Ridge Coefficients"></iframe>
+    </div>
+
+    <div class="fig-card">
+      <div class="fig-header">
+        <div>
+          <strong>Figure 2: Group Comparisons Across Lifestyle Tiers</strong>
+          <p>Boxplots with dashed median trend lines across exercise frequency, nighttime awakenings, and alcohol intake.</p>
+        </div>
+        <a class="btn" href="figure2_group_comparisons.pdf" target="_blank">Open Fullscreen PDF</a>
+      </div>
+      <iframe class="pdf-embed" src="figure2_group_comparisons.pdf#toolbar=0" title="Figure 2 Group Comparisons"></iframe>
+    </div>
+
+    <div class="fig-card">
+      <div class="fig-header">
+        <div>
+          <strong>Figure 3: Deep Sleep % vs. REM Sleep % Sensitivity</strong>
+          <p>Lifestyle habits strongly shift Deep sleep percentage while leaving REM sleep percentage nearly flat.</p>
+        </div>
+        <a class="btn" href="figure3_sleep_stages_lifestyle.pdf" target="_blank">Open Fullscreen PDF</a>
+      </div>
+      <iframe class="pdf-embed" src="figure3_sleep_stages_lifestyle.pdf#toolbar=0" title="Figure 3 Sleep Stages"></iframe>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Project Advanced Math &bull; Full dataset, Jupyter notebook, and vector PDFs hosted on GitHub.
+</footer>
+
+</body>
+</html>
